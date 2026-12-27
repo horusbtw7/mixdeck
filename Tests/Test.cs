@@ -25,12 +25,18 @@ partial class App {
         started=true;
         try{
             player.Volume=0;
+            if(!File.Exists(db) && !File.Exists(db+".bak")) {
+                if(lib.Folders.Count!=1 || cur.Name!="Library" || cur.Songs.Count!=0)
+                    throw new Exception("A fresh profile must have one empty Library folder.");
+                Log("Fresh profile has one empty Library folder");
+            }
             Select(0);X("Minutes").Text="15";X("Extra").Text="60";X("Count").Text="";X("Seconds").Text="00";cur.Songs.Clear();Side();Display();Shot("empty");
             Log("Starting scan");
             await Import(new[]{Path.Combine(Home,"Tests","Inputs"),Path.Combine(Home,"Tests","Inputs","Song 10.mp3")},false);
             Log("Tracks "+cur.Songs.Count);
             if(cur.Songs.Count!=100)throw new Exception("Expected 100 files");
             await Task.Delay(150);Shot("loaded");
+            if(lib.Folders.Count==1)lib.Folders.Add(new Channel{Name="Second library"});
             Select(1);if(cur.Songs.Count!=0)throw new Exception("Folder not isolated");
             Select(0);X("Minutes").Text="15";X("Extra").Text="60";X("Count").Text="";X("Seconds").Text="00";C("Repeat").IsChecked=false;
             Generate();

@@ -1,0 +1,16 @@
+# Keep the working app, media, test outputs and local settings private.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/Preview.png
+!/Source/
+!/Tests/
+/Source/*
+!/Source/*.ps1
+!/Source/*.cs
+!/Source/*.xaml
+!/Source/Mixdeck.ico
+/Tests/*
+!/Tests/*.cs
+!/Tests/*.ps1

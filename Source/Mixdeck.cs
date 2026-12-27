@@ -100,10 +100,7 @@ partial class App {
                 File.Move(db,db+".broken-"+DateTime.Now.Ticks);
             }
         } else if(File.Exists(db+".bak")) lib=Load(db+".bak");
-        if(lib.Folders.Count==0) {
-            lib.Folders.Add(new Channel{Name="Ravieffs"});
-            lib.Folders.Add(new Channel{Name="Horusbtw"});
-        }
+        EnsureFolder();
         folders.SelectionChanged+=delegate {if(!loading && folders.SelectedIndex>=0) Select(folders.SelectedIndex);};
         B("NewFolder").Click+=delegate {Folder(false);};
         B("Manage").Click+=delegate {FolderMenu(cur,B("Manage"));};
@@ -184,9 +181,12 @@ partial class App {
         if(!Confirm("Delete “"+target.Name+"” and its "+target.Songs.Count+" entries from Mixdeck? Your original files will stay on disk."))return;
         RemoveChannel(target);
     }
+    void EnsureFolder() {
+        if(lib.Folders.Count==0)lib.Folders.Add(new Channel{Name="Library"});
+    }
     void RemoveChannel(Channel target) {
         if(!lib.Folders.Remove(target))return;
-        if(lib.Folders.Count==0)lib.Folders.Add(new Channel{Name="Library"});
+        EnsureFolder();
         if(target==cur)Select(Math.Min(lib.Selected,lib.Folders.Count-1));
         else {lib.Selected=lib.Folders.IndexOf(cur);Side();}
         Persist();
