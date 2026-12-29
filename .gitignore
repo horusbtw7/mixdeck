@@ -10,7 +10,15 @@
 !/Source/*.ps1
 !/Source/*.cs
 !/Source/*.xaml
-!/Source/Mixdeck.ico
+!/Source/AudioDeck.ico
+!/Source/AudioDeck.svg
+!/Source/Icon.cjs
 /Tests/*
 !/Tests/*.cs
 !/Tests/*.ps1
+!/package*.json
+!/*.cjs
+!/ui/
+!/assets/
+!/build/
+!/Tests/*.cjs

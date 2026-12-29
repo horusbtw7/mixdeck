@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' deck: data: blob:; media-src deck:; object-src 'none'">
+<title>Audio Deck</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="crop.css">
+<link rel="stylesheet" href="light.css">
+<link rel="stylesheet" href="preferences.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<header>
+<div class="brand"><img alt="Ad" src="../assets/ad.png"><span>Audio Deck</span></div>
+<nav id="nav"></nav><div id="tools"></div>
+</header>
+<div id="workspace">
+<main><div id="head"></div><div id="body"></div></main>
+<aside hidden></aside>
+</div>
+<footer></footer><audio></audio>
+<div id="float"></div><div id="drop"></div>
+<dialog id="dialog"></dialog><div id="toast" role="status"></div>
+<script src="../assets/icons.js"></script>
+<script src="crop.js"></script>
+<script src="base.js"></script>
+<script src="preferences.js"></script>
+<script src="themes.js"></script>
+<script src="player.js"></script>
+<script src="app.js"></script>
+</body></html>

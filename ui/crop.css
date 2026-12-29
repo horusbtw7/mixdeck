@@ -1,0 +1,154 @@
+.rw-crop {
+  --crop-accent: #d2fa50;
+  --crop-muted: #9a9ba0;
+  width: 100%;
+  min-width: 0;
+  color: #f5f5f5;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  user-select: none;
+  -webkit-app-region: no-drag;
+}
+
+.rw-crop [hidden] { display: none !important; }
+.rw-crop button, .rw-crop input {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.rw-crop button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 6px;
+  color: var(--crop-muted);
+  transition: color .12s, background-color .12s;
+}
+
+.rw-crop button:hover:enabled { color: #f5f5f5; background-color: #ffffff0e; }
+.rw-crop button:active:enabled { background-color: #ffffff18; }
+.rw-crop button:disabled { opacity: .42; cursor: default; }
+.rw-crop button:focus-visible, .rw-crop input:focus-visible, .rw-crop-art:focus-visible { outline: 2px solid var(--crop-accent); outline-offset: -2px; }
+.rw-crop svg { flex: none; pointer-events: none; }
+
+.rw-crop-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 7px;
+  background: #191a1c;
+}
+
+.rw-crop-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  pointer-events: none;
+}
+
+.rw-crop.is-over .rw-crop-frame::after {
+  background: color-mix(in srgb,var(--crop-accent) 8%,transparent);
+  box-shadow: inset 0 0 0 2px var(--crop-accent);
+}
+
+.rw-crop .rw-crop-pick {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  gap: 4px;
+  color: #f5f5f5;
+  background: #202124;
+  border: 1px dashed #494a4e;
+  border-radius: inherit;
+}
+.rw-crop:not(.is-over) .rw-crop-frame:has(.rw-crop-pick:not([hidden]))::after { box-shadow: none; }
+.rw-crop .rw-crop-pick:hover:enabled { background: #242528; border-color: #707175; }
+.rw-crop-pick span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 7px;
+  color: var(--crop-accent);
+  border-radius: 13px;
+  background: color-mix(in srgb,var(--crop-accent) 5%,transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--crop-accent) 8%,transparent);
+}
+.rw-crop-pick strong { font-weight: 600; }
+.rw-crop-pick small { color: var(--crop-muted); font-size: 12px; }
+
+.rw-crop-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  touch-action: none;
+}
+.rw-crop-art img {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+  object-fit: fill;
+}
+.rw-crop-art.can-pan { cursor: grab; }
+.rw-crop-art.is-panning { cursor: grabbing; }
+.rw-crop-art.is-panning::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, #ffffff60 1px, transparent 1px) -1px 0 / calc(100% / 3) 100%,
+    linear-gradient(to bottom, #ffffff60 1px, transparent 1px) 0 -1px / 100% calc(100% / 3);
+}
+
+.rw-crop-bar, .rw-crop-tools { display: flex; align-items: center; gap: 5px; }
+.rw-crop-bar { margin-top: 9px; justify-content: flex-end; }
+.rw-crop-tools { flex: 1; min-width: 0; }
+.rw-crop-tools::after {
+  content: "";
+  height: 16px;
+  margin: 0 6px;
+  border-right: 1px solid #ffffff1c;
+}
+.rw-crop .rw-crop-change {
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #f5f5f5;
+  background: #ffffff08;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+}
+
+.rw-crop input[type="range"] {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  border-radius: 5px;
+}
+.rw-crop input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--crop-accent) var(--fill), #414247 var(--fill));
+}
+.rw-crop input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--crop-accent);
+  box-shadow: 0 1px 3px #0005;
+}
+.rw-crop input[type="range"]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb,var(--crop-accent) 11%,transparent); }
+.rw-crop-error:not(:empty) { margin-top: 6px; font-size: 12px; color: var(--crop-muted); }

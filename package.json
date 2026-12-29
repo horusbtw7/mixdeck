@@ -1,0 +1,23 @@
+{
+  "name": "audio-deck",
+  "productName": "Audio Deck",
+  "description": "Background music mixer for Windows",
+  "private": true,
+  "version": "2.0.0",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Source/Build.ps1",
+    "start": "electron .",
+    "test": "node Tests/smoke.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "@fontsource/barlow-condensed": "6.0.1",
+    "@fontsource-variable/inter": "6.0.1",
+    "lucide": "1.96.0",
+    "playwright-core": "1.66.1",
+    "png-to-ico": "^3.0.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "resedit": "^3.0.2"
+  }
+}

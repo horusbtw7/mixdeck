@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Text;
 using System.Linq;
@@ -10,9 +10,10 @@ using System.Text.RegularExpressions;
 using System.Collections.Generic;
 using System.Xml.Serialization;
 
-namespace Mixdeck {
+namespace AudioDeck {
 public class Song {
     [XmlIgnore] public int Index { get; set; }
+    public long Added;
     public string FileName;
     public long Frames, Stamp, Bytes;
     public double LU;
@@ -26,6 +27,8 @@ public class Song {
     }
 }
 public class Channel {
+    public string Cover;
+    public int Tint = -1;
     public string Name;
     public List<Song> Songs = new List<Song>();
     public string Minutes="15", Seconds="0", Extra="60", Count="", Fade="2", Level="-20";
@@ -252,3 +255,4 @@ public static class Audio {
     }
 }
 }
+
